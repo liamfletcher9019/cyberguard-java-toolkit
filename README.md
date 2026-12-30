@@ -28,7 +28,6 @@ CyberGuard is a Java-based cybersecurity toolkit that assesses password strength
 - Produces logs compatible with the authentication log analyzer.
 
 ### Sample Datasets
-- Includes sample authentication logs in `data/auth-log-datasets/`.
 - Includes password and common-word datasets for password assessment.
 - Provides data for testing and developing future log generation features.
 
@@ -70,7 +69,6 @@ cyberguard-java-toolkit/
 ├── data/
 │   ├── common-passwords.txt
 │   ├── common-words.txt
-│   ├── auth-log-datasets/
 │   └── generated-auth.log
 └── README.md
 ```
