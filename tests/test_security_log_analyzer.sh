@@ -11,7 +11,7 @@ run_test() {
     local expected="$3"
     local output
 
-    output=$(java SecurityLogAnalyzer.java "$file" 2>&1) || {
+    output=$(java SecurityLogAnalyzer.java "$file" --verbose 2>&1) || {
         echo "[FAIL] $name: analyzer exited with an error"
         FAIL=$((FAIL + 1))
         return
@@ -35,7 +35,7 @@ run_negative_test() {
     local unexpected="$3"
     local output
 
-    output=$(java SecurityLogAnalyzer.java "$file" 2>&1) || {
+    output=$(java SecurityLogAnalyzer.java "$file" --verbose 2>&1) || {
         echo "[FAIL] $name: analyzer exited with an error"
         FAIL=$((FAIL + 1))
         return

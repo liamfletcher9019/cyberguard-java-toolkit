@@ -123,6 +123,8 @@ else
 fi
 
 # Test generated user identity properties.
+java SecurityLogGenerator 44 random 12345 > /dev/null || exit 1
+
 if python3 - "$LOG_FILE" <<'PY'
 import sys
 import re
