@@ -211,6 +211,14 @@ run_negative_test "Successful logins alone do not trigger brute-force alerts" \
     "tests/fixtures/success_only.log" \
     "[ALERT]"
 
+run_test "Correlation groups failures by account and hostname" \
+    "data/reference-logs/distributed_attack.log" \
+    "root@web01: 18 failed logins, 3 distinct source addresses."
+
+run_test "Combined dataset includes authentication correlation summary" \
+    "data/reference-logs/reference_auth.log" \
+    "Authentication Correlation Summary:"
+
 echo
 echo "Results: $PASS passed, $FAIL failed."
 

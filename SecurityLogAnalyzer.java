@@ -749,6 +749,40 @@ public class SecurityLogAnalyzer {
         return analyze(LOG_FILE_PATH);
     }
 
+    private static void reportAuthenticationCorrelation(
+            List<LogEntry> entries, boolean printOutput) {
+
+        Map<String, Set<String>> sources = new HashMap<>();
+        Map<String, Integer> failures = new HashMap<>();
+
+        for (LogEntry entry : entries) {
+            if (entry.successful) {
+                continue;
+            }
+
+            String account = entry.username + "@" + entry.hostname;
+
+            sources.computeIfAbsent(account, key -> new HashSet<>())
+                    .add(entry.ipAddress);
+
+            failures.merge(account, 1, Integer::sum);
+        }
+
+        if (printOutput) {
+            System.out.println("\nAuthentication Correlation Summary:");
+
+            List<String> accounts = new ArrayList<>(sources.keySet());
+            Collections.sort(accounts);
+
+            for (String account : accounts) {
+                System.out.println(account + ": "
+                        + failures.get(account) + " failed logins, "
+                        + sources.get(account).size()
+                        + " distinct source addresses.");
+            }
+        }
+    }
+
     private static AnalysisResult buildAnalysisResult(
             AuthenticationStatistics statistics,
             ParseResult result,
@@ -767,6 +801,8 @@ public class SecurityLogAnalyzer {
         reportSuccessfulLoginAfterFailures(
                 detectSuccessfulLoginAfterFailures(result.entries),
                 findings, printOutput);
+
+        reportAuthenticationCorrelation(result.entries, printOutput);
 
         return new AnalysisResult(statistics, findings);
     }
