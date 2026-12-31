@@ -1,0 +1,20 @@
+Oct 05 10:00:01 web01 sshd[2001]: Failed password for invalid user administrator from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:03 web01 sshd[2002]: Failed password for invalid user administrator from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:06 web01 sshd[2003]: Failed password for root from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:08 web01 sshd[2004]: Failed password for root from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:11 web01 sshd[2005]: Failed password for ubuntu from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:13 web01 sshd[2006]: Failed password for ubuntu from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:16 web01 sshd[2007]: Failed password for deploy from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:18 web01 sshd[2008]: Failed password for deploy from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:21 web01 sshd[2009]: Failed password for invalid user test from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:23 web01 sshd[2010]: Failed password for invalid user test from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:26 web01 sshd[2011]: Failed password for root from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:29 web01 sshd[2012]: Failed password for ubuntu from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:32 web01 sshd[2013]: Failed password for deploy from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:35 web01 sshd[2014]: Failed password for root from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:38 web01 sshd[2015]: Failed password for ubuntu from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:41 web01 sshd[2016]: Failed password for deploy from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:44 web01 sshd[2017]: Failed password for root from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:47 web01 sshd[2018]: Failed password for ubuntu from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:50 web01 sshd[2019]: Failed password for deploy from 203.0.113.42 port 41001 ssh2
+Oct 05 10:00:53 web01 sshd[2020]: Accepted publickey for deploy from 192.0.2.42 port 58425 ssh2

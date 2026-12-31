@@ -536,31 +536,45 @@ public class SecurityLogGenerator {
 
     private static void writeEvents(
             List<LogEvent> events,
-            String fileName) {
+            String fileName) throws IOException {
 
         Path path = Path.of(fileName);
         Path parent = path.getParent();
 
-        try {
-            if (parent != null) {
-                Files.createDirectories(parent);
-            }
-
-            try (BufferedWriter writer = Files.newBufferedWriter(path)) {
-                for (LogEvent event : events) {
-                    writer.write(event.format());
-                    writer.newLine();
-                }
-            }
-
-            System.out.println("Generated " + events.size()
-                    + " log events and saved them to " + path);
-
-        } catch (IOException e) {
-            System.out.println(
-                    "[ERROR] Could not write the log file: "
-                            + e.getMessage());
+        if (parent != null) {
+            Files.createDirectories(parent);
         }
+
+        try (BufferedWriter writer = Files.newBufferedWriter(path)) {
+            for (LogEvent event : events) {
+                writer.write(event.format());
+                writer.newLine();
+            }
+        }
+
+        System.out.println("Generated " + events.size()
+                + " log events and saved them to " + path);
+    }
+
+    public static void generateLog(
+            int eventCount,
+            boolean referenceMode,
+            Path outputPath) throws IOException {
+
+        if (eventCount <= 0) {
+            throw new IllegalArgumentException(
+                    "Event count must be greater than zero.");
+        }
+
+        List<LogEvent> events = generateEvents(
+                eventCount, referenceMode);
+
+        if (events.size() != eventCount) {
+            throw new IllegalStateException(
+                    "Generated event count does not match requested count.");
+        }
+
+        writeEvents(events, outputPath.toString());
     }
 
     public static void main(String[] args) {
@@ -610,17 +624,12 @@ public class SecurityLogGenerator {
         }
 
         try {
-            List<LogEvent> events = generateEvents(
-                    eventCount, referenceMode);
+            generateLog(
+                    eventCount,
+                    referenceMode,
+                    Path.of(OUTPUT_FILE));
 
-            if (events.size() != eventCount) {
-                throw new IllegalStateException(
-                        "Generated event count does not match requested count.");
-            }
-
-            writeEvents(events, OUTPUT_FILE);
-
-        } catch (IllegalStateException e) {
+        } catch (IOException | IllegalStateException e) {
             System.out.println("[ERROR] " + e.getMessage());
             System.exit(1);
         }

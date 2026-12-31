@@ -4,68 +4,286 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Set;
+import java.nio.file.InvalidPathException;
+import java.time.ZonedDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 
 public class CyberGuard {
 
     public static void main(String[] args) {
 
-        Scanner reader = new Scanner(System.in);
-
         Set<String> commonPasswords = loadWordList("data/password-data/common-passwords.txt");
+
         Set<String> commonWords = loadWordList("data/password-data/common-words.txt");
 
-        if (commonPasswords.isEmpty() || commonWords.isEmpty()) {
-            System.out.println("Error: Required word lists could not be loaded");
-            System.out.println("Check that both files exist in the data folder");
-            reader.close();
+        Path generatedLog = null;
+
+        try (Scanner reader = new Scanner(System.in)) {
+
+            while (true) {
+
+                System.out.println("\n==============================================");
+                System.out.println("              CYBERGUARD TOOLKIT");
+                System.out.println("==============================================");
+                System.out.println("1. Password Strength Checker");
+                System.out.println("2. Generate Synthetic Authentication Logs");
+                System.out.println("3. Analyze Logs & Generate Security Report");
+                System.out.println("4. Exit");
+                System.out.println("==============================================");
+                System.out.print("Choose an option: ");
+
+                if (!reader.hasNextLine()) {
+                    break;
+                }
+
+                String choice = reader.nextLine().trim();
+
+                switch (choice) {
+
+                    case "1":
+                        if (commonPasswords.isEmpty()
+                                || commonWords.isEmpty()) {
+
+                            System.out.println(
+                                    "Required password datasets are unavailable.");
+
+                        } else {
+                            passwordStrengthAssessment(
+                                    reader, commonPasswords, commonWords);
+                        }
+                        break;
+
+                    case "2":
+                        generatedLog = generateAuthenticationLog(
+                                reader, generatedLog);
+                        break;
+
+                    case "3":
+                        analyzeAuthenticationLog(reader, generatedLog);
+                        break;
+
+                    case "4":
+                        System.out.println("\nLeaving CyberGuard. Goodbye!");
+                        return;
+
+                    default:
+                        System.out.println(
+                                "\nInvalid option. Please choose 1-4.");
+                }
+            }
+
+        } finally {
+            deleteTemporaryLog(generatedLog);
+        }
+    }
+
+    private static Path generateAuthenticationLog(
+            Scanner reader, Path previousLog) {
+
+        System.out.println("\n--- Synthetic Authentication Log ---");
+        System.out.print("Number of records (default 200): ");
+
+        if (!reader.hasNextLine()) {
+            return previousLog;
+        }
+
+        String input = reader.nextLine().trim();
+        int eventCount;
+
+        try {
+            eventCount = input.isEmpty()
+                    ? 200
+                    : Integer.parseInt(input);
+
+            if (eventCount < 1 || eventCount > 100000) {
+                System.out.println(
+                        "Enter a number between 1 and 100,000.");
+                return previousLog;
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid event count.");
+            return previousLog;
+        }
+
+        Path temporaryLog = null;
+
+        try {
+            temporaryLog = Files.createTempFile(
+                    "cyberguard-auth-", ".log");
+
+            SecurityLogGenerator.generateLog(
+                    eventCount, false, temporaryLog);
+
+        } catch (IOException | RuntimeException e) {
+            deleteTemporaryLog(temporaryLog);
+            System.out.println("[ERROR] " + e.getMessage());
+            return previousLog;
+        }
+
+        deleteTemporaryLog(previousLog);
+
+        System.out.println("\nSynthetic log ready for analysis.");
+
+        if (confirm(reader, "Save a permanent copy?")) {
+
+            Path destination = Path.of(
+                    "exports",
+                    "authentication_" + fileTimestamp() + ".log");
+
+            try {
+                Files.createDirectories(destination.getParent());
+                Files.copy(temporaryLog, destination);
+
+                System.out.println(
+                        "Log saved to: " + destination);
+
+            } catch (IOException e) {
+                System.out.println(
+                        "[ERROR] Could not save log: " + e.getMessage());
+            }
+        }
+
+        return temporaryLog;
+    }
+
+    private static void analyzeAuthenticationLog(
+            Scanner reader, Path generatedLog) {
+
+        System.out.println("\n--- Authentication Security Report ---");
+
+        if (generatedLog != null && Files.exists(generatedLog)) {
+            System.out.println("1. Analyze current synthetic log");
+        }
+
+        System.out.println("2. Analyze an existing log file");
+        System.out.println("3. Return to main menu");
+        System.out.print("Choose an option: ");
+
+        if (!reader.hasNextLine()) {
             return;
         }
 
-        System.out.println("Loaded " + commonPasswords.size() + " common passwords");
-        System.out.println("Loaded " + commonWords.size() + " English words");
+        String choice = reader.nextLine().trim();
 
-        int choice = 0;
+        Path source;
+        String sourceLabel;
 
-        while (choice != 5) {
-            System.out.println("========================================");
-            System.out.println("           CYBERGUARD TOOLKIT");
-            System.out.println("========================================");
-            System.out.println("1. Password Strength Assessment");
-            System.out.println("2. Security Log Analyzer");
-            System.out.println("3. Threat Detection and Risk Analysis");
-            System.out.println("4. Security Reports and Evaluation");
-            System.out.println("5. Exit");
-            System.out.println("========================================");
-            System.out.print("Choose an option: ");
+        try {
+            if (choice.equals("1")
+                    && generatedLog != null
+                    && Files.exists(generatedLog)) {
 
-            String userInput = reader.nextLine();
+                source = generatedLog;
+                sourceLabel = "Generated synthetic authentication log";
 
-            try {
-                choice = Integer.parseInt(userInput.trim());
+            } else if (choice.equals("2")) {
 
-                if (choice == 1) {
-                    System.out.println("\nPassword Strength Assessment selected");
-                    passwordStrengthAssessment(reader, commonPasswords, commonWords);
-                } else if (choice == 2) {
-                    System.out.println("\nSecurity Log Analyzer selected");
-                } else if (choice == 3) {
-                    System.out.println("\nThreat Detection and Risk Analysis selected");
-                } else if (choice == 4) {
-                    System.out.println("\nSecurity Reports and Evaluation selected");
-                } else if (choice == 5) {
-                    System.out.println("\nLeaving CyberGuard, Goodbye!");
-                } else {
-                    System.out.println("\nInvalid option. Please choose 1, 2, 3, 4, or 5");
+                System.out.print("Enter log file path: ");
+
+                if (!reader.hasNextLine()) {
+                    return;
                 }
 
-            } catch (NumberFormatException e) {
-                System.out.println("\nInvalid input. Please enter a whole number");
+                String input = reader.nextLine().trim();
+
+                if (input.isEmpty()) {
+                    System.out.println("File path cannot be empty.");
+                    return;
+                }
+
+                source = Path.of(input);
+                sourceLabel = source.toString();
+
+            } else if (choice.equals("3")) {
+                return;
+
+            } else {
+                System.out.println("Invalid option.");
+                return;
             }
 
-            System.out.println();
+            if (!Files.isRegularFile(source)
+                    || !Files.isReadable(source)) {
+
+                System.out.println("Log file is missing or unreadable.");
+                return;
+            }
+
+            var analysis = SecurityLogAnalyzer.analyze(
+                    source.toString());
+
+            String report = SecurityReport.generateReport(
+                    sourceLabel, analysis);
+
+            System.out.println("\n" + report);
+
+            if (confirm(reader, "Save security report?")) {
+
+                Path destination = Path.of(
+                        "exports",
+                        "security_report_" + fileTimestamp() + ".txt");
+
+                SecurityReport.exportReport(report, destination);
+
+                System.out.println(
+                        "Report saved to: " + destination);
+            }
+
+        } catch (IOException | InvalidPathException | SecurityException e) {
+            System.out.println("[ERROR] " + e.getMessage());
+        }
+    }
+
+    private static boolean confirm(
+            Scanner reader, String question) {
+
+        while (true) {
+
+            System.out.print(question + " (y/n): ");
+
+            if (!reader.hasNextLine()) {
+                return false;
+            }
+
+            String answer = reader.nextLine().trim();
+
+            if (answer.equalsIgnoreCase("y")
+                    || answer.equalsIgnoreCase("yes")) {
+                return true;
+            }
+
+            if (answer.equalsIgnoreCase("n")
+                    || answer.equalsIgnoreCase("no")) {
+                return false;
+            }
+
+            System.out.println("Please enter yes or no.");
+        }
+    }
+
+    private static void deleteTemporaryLog(Path path) {
+
+        if (path == null) {
+            return;
         }
 
-        reader.close();
+        try {
+            Files.deleteIfExists(path);
+
+        } catch (IOException | SecurityException e) {
+            System.out.println(
+                    "Warning: Could not remove temporary log.");
+        }
+    }
+
+    private static String fileTimestamp() {
+
+        return ZonedDateTime.now(
+                ZoneId.of("America/New_York"))
+                .format(DateTimeFormatter.ofPattern(
+                        "yyyyMMdd_HHmmss_SSS"));
     }
 
     public static void passwordStrengthAssessment(Scanner reader, Set<String> commonPasswords,
@@ -74,7 +292,12 @@ public class CyberGuard {
         System.out.println("\n========================================");
         System.out.println("      PASSWORD STRENGTH ASSESSMENT");
         System.out.println("========================================");
-        System.out.print("Enter a test password: ");
+        System.out.println("Use a sample password, not an actual account password.");
+        System.out.print("Enter a sample password: ");
+
+        if (!reader.hasNextLine()) {
+            return;
+        }
 
         String password = reader.nextLine();
 

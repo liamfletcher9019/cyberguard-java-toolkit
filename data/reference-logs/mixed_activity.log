@@ -1,0 +1,20 @@
+Oct 05 14:02:11 web01 sshd[6001]: Accepted publickey for ubuntu from 192.0.2.35 port 51544 ssh2
+Oct 05 14:03:07 app01 sshd[6002]: Accepted publickey for jsmith from 192.0.2.50 port 40122 ssh2
+Oct 05 14:04:13 db01 sshd[6003]: Accepted publickey for svc_backup from 192.0.2.60 port 42310 ssh2
+Oct 05 14:05:20 web01 sshd[6004]: Failed password for ubuntu from 192.0.2.35 port 51545 ssh2
+Oct 05 14:05:23 web01 sshd[6005]: Accepted publickey for ubuntu from 192.0.2.35 port 51546 ssh2
+Oct 05 14:06:01 web01 sshd[6006]: Failed password for root from 203.0.113.120 port 55001 ssh2
+Oct 05 14:06:04 web01 sshd[6007]: Failed password for root from 203.0.113.120 port 55002 ssh2
+Oct 05 14:06:07 web01 sshd[6008]: Failed password for root from 203.0.113.120 port 55003 ssh2
+Oct 05 14:06:10 web01 sshd[6009]: Failed password for root from 203.0.113.120 port 55004 ssh2
+Oct 05 14:06:13 web01 sshd[6010]: Failed password for root from 203.0.113.120 port 55005 ssh2
+Oct 05 14:06:16 web01 sshd[6011]: Failed password for root from 203.0.113.120 port 55006 ssh2
+Oct 05 14:06:19 web01 sshd[6012]: Failed password for root from 203.0.113.120 port 55007 ssh2
+Oct 05 14:06:22 web01 sshd[6013]: Failed password for root from 203.0.113.120 port 55008 ssh2
+Oct 05 14:06:25 web01 sshd[6014]: Failed password for root from 203.0.113.120 port 55009 ssh2
+Oct 05 14:06:28 web01 sshd[6015]: Failed password for root from 203.0.113.120 port 55010 ssh2
+Oct 05 14:06:31 web01 sshd[6016]: Failed password for root from 203.0.113.120 port 55011 ssh2
+Oct 05 14:07:02 web01 sshd[6017]: Failed password for invalid user admin from 198.51.100.90 port 56001 ssh2
+Oct 05 14:07:05 web01 sshd[6018]: Failed password for invalid user test from 198.51.100.90 port 56002 ssh2
+Oct 05 14:07:08 web01 sshd[6019]: Failed password for invalid user guest from 198.51.100.90 port 56003 ssh2
+Oct 05 14:07:11 web01 sshd[6020]: Accepted publickey for deploy from 192.0.2.42 port 58425 ssh2

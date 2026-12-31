@@ -1,63 +1,130 @@
-# CyberGuard
+# CyberGuard Java Toolkit
 
-CyberGuard is a Java-based cybersecurity toolkit that assesses password strength, analyzes authentication logs, and detects potentially suspicious activity. The project combines practical defensive security concepts with Java programming, log analysis, and security testing.
+CyberGuard is a Java-based defensive cybersecurity toolkit designed to assess password strength, generate synthetic authentication logs, identify suspicious authentication activity, and produce detailed security reports.
 
-## Current Features
+I developed CyberGuard to explore the intersection of computer science and cybersecurity through practical software development, authentication monitoring, threat detection, and automated testing.
 
-### Password Strength Assessment
+## Project Status
+
+![Version](https://img.shields.io/badge/version-1.0-blue)
+![Java](https://img.shields.io/badge/Java-25-orange)
+![Tests](https://img.shields.io/badge/tests-147%20passing-brightgreen)
+
+CyberGuard V1 is functionally complete, with 147 passing automated tests across five test suites.
+
+## Features
+
+### Password Strength Checker
+
 - Evaluates password length and character variety.
-- Assigns a password strength score from 1 to 5.
-- Checks passwords against common-password and common-word datasets.
-- Detects predictable patterns, including common words, year patterns, and repeated characters.
-- Validates user input and provides security recommendations.
+- Checks passwords against common-password and English-word datasets.
+- Identifies predictable patterns and repeated characters.
+- Calculates an adjusted strength score from 0 to 5.
+- Provides personalized security recommendations.
+- Processes sample passwords locally without storing them.
 
-### Authentication Log Analysis
-- Parses SSH authentication log entries.
-- Detects potential brute-force login attempts using rolling 60-second windows.
-- Identifies suspicious username enumeration activity.
-- Flags successful logins following repeated failed attempts from the same IP address and username.
-- Tracks authentication events by source IP and username.
-- Handles missing files, malformed authentication entries, and unsupported log lines.
-- Reports parsed, ignored, and skipped log entries separately.
-- Produces consistently ordered detection results.
+### Synthetic Authentication Log Generator
 
-### Authentication Log Generation
-- Generates 200 synthetic authentication events by default.
-- Includes normal login activity, repeated login failures, username enumeration, and successful logins following repeated failures.
-- Writes generated events to `data/generated-auth.log`.
-- Produces logs compatible with the authentication log analyzer.
+- Generates configurable numbers of synthetic authentication records.
+- Produces varied usernames, hostnames, timestamps, and authentication events.
+- Supports five simulated activity profiles.
+- Supports reproducible datasets through configurable random seeds.
+- Includes controlled scenarios for defensive detection testing.
+- Produces chronologically ordered authentication records.
 
-### Sample Datasets
-- Includes password and common-word datasets for password assessment.
-- Provides data for testing and developing future log generation features.
+### Authentication Log Analyzer
 
-## Technologies
-- Java
-- File I/O and text processing
-- Regular expressions
-- Collections and data structures
-- Git and GitHub
+- Parses supported SSH authentication records.
+- Calculates authentication statistics.
+- Identifies potentially suspicious login activity.
+- Detects possible brute-force activity and username enumeration.
+- Flags successful logins following repeated authentication failures.
+- Correlates failed authentication activity by account and hostname.
+- Handles malformed records, unsupported entries, and missing files.
 
-## Running CyberGuard
+### Security Reporting
 
-Run these commands from the project root in a Java environment.
+- Generates structured security assessment reports.
+- Provides an executive summary and authentication statistics.
+- Classifies findings by severity.
+- Presents detailed findings and prioritized recommendations.
+- Exports reports as text files.
+- Communicates assessment limitations.
 
-### Start the Main Toolkit
+### File Management
+
+- Supports optional log and report exports.
+- Removes temporary logs during normal program termination.
+- Preserves existing datasets and permanently saved files.
+- Prevents accidental overwriting of exported reports.
+
+## Getting Started
+
+### Requirements
+
+- Java Development Kit (JDK) 25 recommended
+- Git
+- Bash for shell-based automated tests
+
+CyberGuard uses the Java standard library and does not require external Java dependencies.
+
+### Installation
+
+Clone the repository:
+
 ```bash
-java CyberGuard.java
+git clone https://github.com/liamfletcher9019/cyberguard-java-toolkit.git
+cd cyberguard-java-toolkit
 ```
 
-### Generate Authentication Logs
+Compile the project:
+
 ```bash
-java SecurityLogGenerator.java
+javac *.java
 ```
 
-### Analyze Authentication Logs
+Launch CyberGuard:
+
 ```bash
-java SecurityLogAnalyzer.java
+java CyberGuard
 ```
 
-The generator creates `data/generated-auth.log`, which is read by the analyzer.
+## Main Menu
+
+```text
+==============================================
+              CYBERGUARD TOOLKIT
+==============================================
+1. Password Strength Checker
+2. Generate Synthetic Authentication Logs
+3. Analyze Logs & Generate Security Report
+4. Exit
+==============================================
+```
+
+Users can generate a synthetic authentication log, analyze it, review the resulting security report, and optionally save their files.
+
+Existing authentication logs can also be analyzed by supplying their file paths.
+
+Saved files are placed in the `exports/` directory.
+
+## Example Security Report
+
+View a [sample security assessment report](examples/sample-security-report.txt) generated by CyberGuard using a reference authentication dataset.
+
+The report demonstrates authentication statistics, severity classifications, detailed security findings, prioritized recommendations, and assessment limitations.
+
+## Project Architecture
+
+| Component | Responsibility |
+|---|---|
+| CyberGuard.java | Main interface and password strength assessment |
+| SecurityLogGenerator.java | Synthetic authentication log generation |
+| SecurityLogAnalyzer.java | Authentication parsing, statistics, and detection |
+| SecurityReport.java | Security assessment and report generation |
+| SecurityLogAnalyzerTest.java | Structured analyzer API testing |
+| SecurityReportTest.java | Security report testing |
+| tests/ | Automated regression and integration testing |
 
 ## Project Structure
 
@@ -66,43 +133,101 @@ cyberguard-java-toolkit/
 ├── CyberGuard.java
 ├── SecurityLogGenerator.java
 ├── SecurityLogAnalyzer.java
+├── SecurityReport.java
+├── SecurityLogAnalyzerTest.java
+├── SecurityReportTest.java
 ├── data/
-│   ├── common-passwords.txt
-│   ├── common-words.txt
-│   └── generated-auth.log
+│   ├── password-data/
+│   └── reference-logs/
+├── tests/
+│   ├── fixtures/
+│   ├── test_security_log_generator.sh
+│   ├── test_security_log_analyzer.sh
+│   └── test_integration.sh
+├── examples/
+│   └── sample-security-report.txt
+├── licenses/
+├── THIRD_PARTY_NOTICES.md
+├── .gitignore
 └── README.md
 ```
 
-## Upcoming Features
+Generated logs, compiled Java files, reports, and personal exports are excluded from version control.
 
-### Improved Authentication Log Generation
-- Use the existing sample authentication logs as reference material for realistic synthetic events.
-- Support varied hosts, usernames, timestamps, and authentication patterns.
-- Generate configurable numbers of events.
-- Support reproducible test scenarios with configurable random seeds.
-- Separate realistic log generation from controlled detection test datasets.
+## Automated Testing
 
-### Expanded Threat Detection
-- Add more detection rules and event correlation.
-- Improve risk assessment and severity classification.
-- Evaluate false positives and false negatives.
-- Provide explanations for why activity is flagged.
+CyberGuard includes five automated test suites covering individual components and complete user workflows.
 
-### Security Reports and Evaluation
-- Summarize authentication activity and detected threats.
-- Generate readable reports with findings, evidence, potential impact, and recommendations.
-- Export reports to text or HTML files.
-- Integrate local AI through Ollama to explain technical findings in plain English.
-- Maintain a non-AI reporting option so reports remain available when a model is not running.
+| Test Suite | Passed | Failed |
+|---|---:|---:|
+| Security Log Generator | 28 | 0 |
+| Security Log Analyzer | 42 | 0 |
+| End-to-End Integration | 36 | 0 |
+| Analyzer API | 19 | 0 |
+| Security Reporting | 22 | 0 |
+| **Total** | **147** | **0** |
 
-### Dashboard
-- Display security findings, risk levels, and suspicious activity.
-- Provide visual summaries and filtering options.
-- Connect the interface to the existing Java analysis logic.
+### Running the Tests
 
-## Project Goals
+```bash
+bash tests/test_security_log_generator.sh
+bash tests/test_security_log_analyzer.sh
+bash tests/test_integration.sh
 
-CyberGuard is an ongoing project focused on defensive cybersecurity, Java development, authentication monitoring, and security reporting.
+javac *.java
+java SecurityLogAnalyzerTest
+java SecurityReportTest
+```
 
-The long-term goal is to build a practical cybersecurity toolkit that combines reliable rule-based detection, realistic synthetic log generation, readable security reports, and optional local AI assistance without requiring paid AI services.
+## Technologies and Concepts
 
+- Java
+- Object-oriented programming
+- Regular expressions
+- Collections and data structures
+- File I/O and text processing
+- Authentication monitoring
+- Rule-based threat detection
+- Security event correlation
+- Automated regression testing
+- Git and GitHub
+
+## Limitations
+
+CyberGuard is an educational defensive cybersecurity project, not a production security monitoring platform.
+
+- Detection is rule-based and may produce false positives or false negatives.
+- The analyzer supports specific authentication log formats.
+- Synthetic datasets simplify real-world authentication activity.
+- Some controlled scenarios use fixed record counts.
+- Password strength scores are heuristic estimates rather than guarantees of security.
+- Security findings indicate potential concerns rather than confirmed incidents.
+- Temporary file cleanup is designed for normal program termination.
+
+## Future Development
+
+Potential improvements include:
+
+- Expanded authentication log format support.
+- More varied synthetic datasets.
+- Improved event correlation and risk assessment.
+- Graphical security dashboard.
+- Interactive report visualizations.
+- Optional local AI-assisted explanations of security findings.
+
+## Dataset Attribution
+
+CyberGuard uses third-party datasets from:
+
+- [SecLists](https://github.com/danielmiessler/SecLists)
+- [English Words](https://github.com/dwyl/english-words)
+
+See [Third-Party Notices](THIRD_PARTY_NOTICES.md) for dataset sources, attribution, and licensing information.
+
+## Author
+
+**Liam Fletcher**
+
+Developed as an independent project exploring computer science, Java programming, and defensive cybersecurity.
+
+[GitHub Profile](https://github.com/liamfletcher9019)

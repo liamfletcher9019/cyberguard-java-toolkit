@@ -1,0 +1,115 @@
+=================================================================
+CYBERGUARD SECURITY ASSESSMENT
+=================================================================
+Generated: 2026-12-30 19:15:48 EST
+Source: data/reference-logs/reference_auth.log
+
+1. EXECUTIVE SUMMARY
+-----------------------------------------------------------------
+The analyzer identified 10 potential security concerns.
+Highest finding severity: CRITICAL
+Assessment: Immediate investigation recommended.
+
+2. AUTHENTICATION STATISTICS
+-----------------------------------------------------------------
+Total log records: 140
+Parsed authentication records: 132
+Ignored records: 6
+Malformed records: 2
+Successful logins: 43
+Failed logins: 89
+Unique source IPs: 15
+Unique usernames: 24
+Authentication failure rate: 67.42%
+
+3. SEVERITY BREAKDOWN
+-----------------------------------------------------------------
+CRITICAL: 1
+HIGH: 5
+MODERATE: 4
+LOW: 0
+
+4. DETAILED SECURITY FINDINGS
+-----------------------------------------------------------------
+
+Finding 1
+Severity: CRITICAL
+Category: SUCCESS AFTER FAILURES
+Subject: 203.0.113.88/deploy
+Description: 203.0.113.88 successfully logged in as deploy after 11 failed attempts within the preceding 60 seconds.
+
+Finding 2
+Severity: HIGH
+Category: BRUTE FORCE
+Subject: 198.51.100.77
+Description: 198.51.100.77: 18 failed attempts within 60 seconds. Possible brute-force activity.
+
+Finding 3
+Severity: HIGH
+Category: BRUTE FORCE
+Subject: 203.0.113.120
+Description: 203.0.113.120: 11 failed attempts within 60 seconds. Possible brute-force activity.
+
+Finding 4
+Severity: HIGH
+Category: BRUTE FORCE
+Subject: 203.0.113.42
+Description: 203.0.113.42: 19 failed attempts within 60 seconds. Possible brute-force activity.
+
+Finding 5
+Severity: HIGH
+Category: BRUTE FORCE
+Subject: 203.0.113.88
+Description: 203.0.113.88: 11 failed attempts within 60 seconds. Possible brute-force activity.
+
+Finding 6
+Severity: HIGH
+Category: USERNAME ENUMERATION
+Subject: 198.51.100.77
+Description: 198.51.100.77: 18 unique usernames within 60 seconds. Possible username enumeration.
+
+Finding 7
+Severity: MODERATE
+Category: BRUTE FORCE
+Subject: 203.0.113.101
+Description: 203.0.113.101: 6 failed attempts within 60 seconds. Suspicious activity.
+
+Finding 8
+Severity: MODERATE
+Category: BRUTE FORCE
+Subject: 203.0.113.102
+Description: 203.0.113.102: 6 failed attempts within 60 seconds. Suspicious activity.
+
+Finding 9
+Severity: MODERATE
+Category: BRUTE FORCE
+Subject: 203.0.113.103
+Description: 203.0.113.103: 6 failed attempts within 60 seconds. Suspicious activity.
+
+Finding 10
+Severity: MODERATE
+Category: USERNAME ENUMERATION
+Subject: 203.0.113.42
+Description: 203.0.113.42: 5 unique usernames within 60 seconds. Suspicious activity.
+
+5. SECURITY RECOMMENDATIONS
+-----------------------------------------------------------------
+1. Verify flagged successful logins with authorized account owners.
+2. Review authentication policies and account protections.
+3. Review account access controls and authentication logging.
+4. Review malformed records and verify log collection quality.
+5. Maintain routine authentication monitoring.
+6. Review findings with authorized security personnel.
+
+6. ASSESSMENT CONCLUSION
+-----------------------------------------------------------------
+Immediate investigation recommended.
+Findings represent potential security concerns, not confirmed incidents.
+This assessment is limited to the supplied records.
+Only supported authentication events are analyzed.
+Other system activity may require separate investigation.
+The absence of findings does not guarantee system security.
+
+=================================================================
+END OF REPORT
+=================================================================

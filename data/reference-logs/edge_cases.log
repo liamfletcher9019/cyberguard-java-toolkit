@@ -1,0 +1,20 @@
+Oct 05 15:00:01 web01 sshd[7001]: Accepted publickey for ubuntu from 192.0.2.35 port 51544 ssh2
+Oct 05 15:00:05 web01 sshd[7002]: Connection closed by authenticating user ubuntu 192.0.2.35 port 51544 [preauth]
+Oct 05 15:00:09 app01 sshd[7003]: Failed password for invalid user admin from 198.51.100.91 port 57001 ssh2
+Oct 05 15:00:12 app01 sshd[7004]: Connection reset by authenticating user admin 198.51.100.91 port 57001 [preauth]
+Oct 05 15:00:18 db01 sshd[7005]: Accepted publickey for svc_backup from 192.0.2.60 port 42310 ssh2
+Oct 05 15:00:22 web01 sshd[7006]: Failed password for jsmith from 192.0.2.50 port 40122 ssh2
+Oct 05 15:00:25 web01 sshd[7007]: Accepted publickey for jsmith from 192.0.2.50 port 40123 ssh2
+Oct 05 15:00:31 web01 sshd[7008]: Invalid user guest from 203.0.113.150 port 58001
+Oct 05 15:00:35 web01 sshd[7009]: error: maximum authentication attempts exceeded for invalid user guest from 203.0.113.150 port 58001 ssh2 [preauth]
+Oct 05 15:00:41 app01 sshd[7010]: Accepted publickey for deploy from 192.0.2.42 port 58419 ssh2
+Oct 05 15:00:48 db01 sshd[7011]: pam_unix(sshd:session): session opened for user svc_backup by (uid=0)
+Oct 05 15:01:02 web01 sshd[7012]: Failed password for invalid user test from 198.51.100.91 port 57002 ssh2
+Oct 05 15:01:08 web01 sshd[7013]: Accepted password for webadmin from 192.0.2.53 port 40135 ssh2
+Oct 05 15:01:14 app01 sshd[7014]: Failed password for invalid user oracle from 198.51.100.91 port 57003 ssh2
+Oct 05 15:01:20 web01 sshd[7015]: Connection closed by 192.0.2.35 port 51544 [preauth]
+Oct 05 15:01:26 db01 sshd[7016]: Accepted publickey for svc_backup from 192.0.2.60 port 42315 ssh2
+Oct 05 15:01:32 web01 sshd[7017]: Failed password for invalid user deployer from 198.51.100.91 port 57004 ssh2
+Oct 05 15:61:40 web01 sshd[7018]: Accepted publickey for ubuntu from 192.0.2.35 port 51550 ssh2
+Oct 05 15:01:46 web01 sshd[7019]: Failed password for ubuntu from port 51551 ssh2
+Oct 05 15:01:52 web01 sshd[7020]: Accepted publickey for deploy from 192.0.2.42 port 58425 ssh2
