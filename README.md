@@ -231,3 +231,9 @@ See [Third-Party Notices](THIRD_PARTY_NOTICES.md) for dataset sources, attributi
 Developed as an independent project exploring computer science, Java programming, and defensive cybersecurity.
 
 [GitHub Profile](https://github.com/liamfletcher9019)
+
+## Disclaimer
+
+CyberGuard is an independent educational cybersecurity project.
+It is not affiliated with, endorsed by, or associated with any
+company or commercial product using the CyberGuard name.
